@@ -4,7 +4,8 @@ android {
 	compileSdkVersion 37
 	namespace "de.sirjofri.fingerlist"
 
-	defaultConfig {
+    //noinspection SpellCheckingInspection
+    defaultConfig {
 		applicationId "de.sirjofri.fingerlist"
 		minSdkVersion 23
 		targetSdkVersion 37

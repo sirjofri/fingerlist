@@ -2,19 +2,19 @@
 <resources>
 
     <string name="app_name">FingerList</string>
-    <string name="addnewprompt">Click + to add new entries</string>
-	<string name="manageprompt">Enter the finger address:</string>
-	<string name="managetitle">Manage Entry</string>
+    <string name="addNewPrompt">Click + to add new entries</string>
+	<string name="managePrompt">Enter the finger address:</string>
+	<string name="manageTitle">Manage Entry</string>
 	<string name="save">Save</string>
 	<string name="delete">Delete</string>
 	<string name="cancel">Cancel</string>
-	<string name="fingeraddressprompt">finger address</string>
-	<string name="addfingerentry">Add a new finger entry</string>
+	<string name="fingerAddressPrompt">finger address</string>
+	<string name="addFingerEntry">Add a new finger entry</string>
 	<string name="loadingProgress">Loading…</string>
 
-	<string name="errgeneric">Error</string>
-	<string name="errnosave">Unable to save</string>
-	<string name="errhostnotfound">Host not found</string>
-	<string name="errnoreadwrite">Unable to read/write</string>
+	<string name="errGeneric">Error</string>
+	<string name="errNoSave">Unable to save</string>
+	<string name="errHostNotFound">Host not found</string>
+	<string name="errNoReadWrite">Unable to read/write</string>
 
 </resources>

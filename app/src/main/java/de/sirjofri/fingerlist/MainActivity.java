@@ -48,8 +48,8 @@ public class MainActivity extends Activity
 			return WindowInsetsCompat.CONSUMED;
 		});
 
-		ImageButton addbutton = findViewById(R.id.addbutton);
-		addbutton.setOnClickListener((view) -> manageItem(null));
+		ImageButton addButton = findViewById(R.id.addButton);
+		addButton.setOnClickListener((view) -> manageItem(null));
 		
 		adapter = new FingerAdapter(this);
 		rw = new ReadWriter(getApplicationContext(), this);
@@ -82,7 +82,7 @@ public class MainActivity extends Activity
 		LayoutInflater inflater = getLayoutInflater();
 		final View dview = inflater.inflate(R.layout.dialogmanage, null);
 		AlertDialog.Builder builder = new AlertDialog.Builder(this);
-		builder.setTitle(R.string.managetitle)
+		builder.setTitle(R.string.manageTitle)
 			.setView(dview);
 		if (toReplace != null)
 			((EditText)dview.findViewById(R.id.entry)).setText(toReplace.getAddress());
@@ -123,12 +123,12 @@ public class MainActivity extends Activity
 
 class FingerAdapter extends BaseAdapter
 {
-	final Context ctxt;
+	final Context context;
 	List<FingerEntry> list;
 
 	public FingerAdapter(Context c)
 	{
-		ctxt = c;
+		context = c;
 	}
 	
 	public void setList(LinkedList<FingerEntry> ll)
@@ -152,7 +152,7 @@ class FingerAdapter extends BaseAdapter
 	@Override
 	public View getView(int pos, View convertView, ViewGroup parent)
 	{
-		LayoutInflater inflater = (LayoutInflater) ctxt.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+		LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 		View viewRow = inflater.inflate(R.layout.fingerrow, parent, false);
 		TextView label = viewRow.findViewById(R.id.label);
 		TextView content = viewRow.findViewById(R.id.content);
@@ -194,12 +194,12 @@ class ReadWriter
 	{
 		try{
 			FileOutputStream fos = context.openFileOutput(filename, Context.MODE_PRIVATE);
-			byte[] tosave = fString(list);
-			fos.write(tosave);
+			byte[] toSave = fString(list);
+			fos.write(toSave);
 			fos.close();
 		} catch(Exception e){
 			/* we can't ignore this */
-			String msg = activity.getString(R.string.errnosave) + ": " + e.getMessage();
+			String msg = activity.getString(R.string.errNoSave) + ": " + e.getMessage();
 			Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
 		}
 	}

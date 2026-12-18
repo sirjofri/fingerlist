@@ -11,7 +11,7 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_centerInParent="true"
-		android:text="@string/addnewprompt"
+		android:text="@string/addNewPrompt"
 		android:visibility="gone"
 		app:layout_constraintBottom_toBottomOf="parent"
 		app:layout_constraintEnd_toEndOf="parent"
@@ -37,13 +37,13 @@
 	</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 	<com.google.android.material.floatingactionbutton.FloatingActionButton
-		android:id="@+id/addbutton"
+		android:id="@+id/addButton"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_marginEnd="16dp"
 		android:layout_marginBottom="16dp"
 		android:clickable="true"
-		android:contentDescription="@string/addfingerentry"
+		android:contentDescription="@string/addFingerEntry"
 		android:focusable="true"
 		android:src="@drawable/ic_add"
 		app:fabSize="normal"

@@ -84,13 +84,13 @@ public class FingerEntry
 					sock.close();
 				} catch(UnknownHostException e)
 				{
-					content = activity.getString(R.string.errhostnotfound) + ": " + e.getMessage();
+					content = activity.getString(R.string.errHostNotFound) + ": " + e.getMessage();
 				} catch(IOException e)
 				{
-					content = activity.getString(R.string.errnoreadwrite) + ": " + e.getMessage();
+					content = activity.getString(R.string.errNoReadWrite) + ": " + e.getMessage();
 				} catch(Exception e)
 				{
-					content = activity.getString(R.string.errgeneric) + ": " + e.getMessage();
+					content = activity.getString(R.string.errGeneric) + ": " + e.getMessage();
 				}
 				activity.notifyDataChanged();
 			}

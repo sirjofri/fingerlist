@@ -26,6 +26,14 @@ public class MainActivity extends Activity
 	TextView hint;
 	SwipeRefreshLayout swl;
 	private int remaining;
+
+	static void applyInsetsToMargin(ViewGroup.MarginLayoutParams mlp, Insets insets)
+	{
+		mlp.topMargin = Math.max(insets.top, mlp.topMargin);
+		mlp.bottomMargin = Math.max(insets.bottom, mlp.bottomMargin);
+		mlp.leftMargin += Math.max(insets.left, mlp.leftMargin);
+		mlp.rightMargin += Math.max(insets.right, mlp.rightMargin);
+	}
 	
 	@Override
 	protected void onCreate(Bundle savedInstanceState)
@@ -40,11 +48,9 @@ public class MainActivity extends Activity
 
 		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (v, windowInsets) -> {
 			ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams)v.getLayoutParams();
-			Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
-			mlp.topMargin = insets.top;
-			mlp.bottomMargin = insets.bottom;
-			mlp.leftMargin = insets.left;
-			mlp.rightMargin = insets.right;
+			applyInsetsToMargin(mlp, windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()));
+			applyInsetsToMargin(mlp, windowInsets.getInsets(WindowInsetsCompat.Type.ime()));
+			applyInsetsToMargin(mlp, windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout()));
 			return WindowInsetsCompat.CONSUMED;
 		});
 

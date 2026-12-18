@@ -7,7 +7,6 @@ import android.widget.*;
 import java.util.*;
 import android.view.*;
 import android.content.*;
-import android.widget.AdapterView.*;
 import java.io.*;
 
 import androidx.core.graphics.Insets;
@@ -95,7 +94,7 @@ public class MainActivity extends Activity
             if (toReplace != null)
                 toReplace.setAddress(e.getText().toString());
             else
-                fingerlist.add(new FingerEntry(e.getText().toString(), adapter, self));
+                fingerlist.add(new FingerEntry(e.getText().toString(), self));
             adapter.notifyDataSetChanged();
             rw.save(fingerlist);
             hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
@@ -164,8 +163,8 @@ class FingerAdapter extends BaseAdapter
 	{
 		LayoutInflater inflater = (LayoutInflater) ctxt.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
 		View viewRow = inflater.inflate(R.layout.fingerrow, parent, false);
-		TextView label = (TextView) viewRow.findViewById(R.id.label);
-		TextView content = (TextView) viewRow.findViewById(R.id.content);
+		TextView label = viewRow.findViewById(R.id.label);
+		TextView content = viewRow.findViewById(R.id.content);
 		label.setText(list.get(pos).getAddress());
 		content.setText(list.get(pos).content);
 		return viewRow;
@@ -224,7 +223,7 @@ class ReadWriter
 			Scanner sc = new Scanner(fis);
 			sc.useDelimiter("\n");
 			while(sc.hasNext()){
-				ll.add(new FingerEntry(sc.next(), adapter, activity));
+				ll.add(new FingerEntry(sc.next(), activity));
 			}
 			sc.close();
 		} catch(FileNotFoundException e){

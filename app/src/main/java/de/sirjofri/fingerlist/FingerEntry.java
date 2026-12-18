@@ -9,14 +9,12 @@ public class FingerEntry
 {
 	private String address;
 	String content;
-	final FingerAdapter adapter;
 	final MainActivity activity;
 	
-	public FingerEntry(String address, FingerAdapter a, MainActivity ac)
+	public FingerEntry(String address, MainActivity ac)
 	{
 		this.address = address;
 		this.content = "";
-		this.adapter = a;
 		this.activity = ac;
 		load();
 	}

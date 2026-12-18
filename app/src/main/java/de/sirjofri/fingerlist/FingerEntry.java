@@ -1,4 +1,6 @@
 package de.sirjofri.fingerlist;
+import android.content.res.Resources;
+
 import androidx.annotation.NonNull;
 
 import java.net.*;
@@ -43,7 +45,7 @@ public class FingerEntry
 			@Override
 			public void run()
 			{
-				content = "Loading";
+				content = activity.getString(R.string.loadingProgress);
 				activity.notifyDataChanged();
 				try{
 					String[] parts = address.split("@");
@@ -83,13 +85,13 @@ public class FingerEntry
 					sock.close();
 				} catch(UnknownHostException e)
 				{
-					content = "Host not found: " + e.getMessage();
+					content = activity.getString(R.string.errhostnotfound) + ": " + e.getMessage();
 				} catch(IOException e)
 				{
-					content = "Unable to read/write: " + e.getMessage();
+					content = activity.getString(R.string.errnoreadwrite) + ": " + e.getMessage();
 				} catch(Exception e)
 				{
-					content = "Error: " + e.getMessage();
+					content = activity.getString(R.string.errgeneric) + ": " + e.getMessage();
 				}
 				activity.notifyDataChanged();
 			}

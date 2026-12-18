@@ -1,6 +1,7 @@
 package de.sirjofri.fingerlist;
 
 import android.app.*;
+import android.content.res.Configuration;
 import android.os.*;
 import android.widget.*;
 import java.util.*;
@@ -8,7 +9,12 @@ import android.view.*;
 import android.content.*;
 import android.widget.AdapterView.*;
 import java.io.*;
+
+import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.swiperefreshlayout.widget.*;
 
 public class MainActivity extends Activity 
@@ -29,27 +35,37 @@ public class MainActivity extends Activity
 		setContentView(R.layout.main);
 		self = this;
 
+		boolean isDarkMode = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+		WindowInsetsControllerCompat insetsController = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+		insetsController.setAppearanceLightStatusBars(!isDarkMode);
+
 		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (v, windowInsets) -> {
 			ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams)v.getLayoutParams();
-			mlp.topMargin = windowInsets.getStableInsetTop();
-			mlp.bottomMargin = windowInsets.getStableInsetBottom();
-			mlp.leftMargin = windowInsets.getStableInsetLeft();
-			mlp.rightMargin = windowInsets.getStableInsetRight();
-			return windowInsets.consumeStableInsets();
+			Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
+			mlp.topMargin = insets.top;
+			mlp.bottomMargin = insets.bottom;
+			mlp.leftMargin = insets.left;
+			mlp.rightMargin = insets.right;
+			return WindowInsetsCompat.CONSUMED;
 		});
 		
 		// I use this to find icons. ignore it...
 	//	findViewById(android.R.drawable.ic_menu_
-	
-		hint = findViewById(R.id.hint);
+
+		ImageButton addbutton = findViewById(R.id.addbutton);
+		addbutton.setOnClickListener((view) -> {
+			manageItem(null);
+		});
 		
 		adapter = new FingerAdapter(this);
 		rw = new ReadWriter(getApplicationContext(), adapter, this);
 		fingerlist = rw.load();
-		
+
+		hint = findViewById(R.id.hint);
 		fingerlistview = findViewById(R.id.fingerlist);
 		adapter.setList(fingerlist);
 		fingerlistview.setAdapter(adapter);
+		fingerlistview.setEmptyView(hint);
 		
 		fingerlistview.setOnItemClickListener(new OnItemClickListener() {
 			@Override
@@ -58,8 +74,6 @@ public class MainActivity extends Activity
 				manageItem(fingerlist.get(pos));
 			}
 		});
-		
-		hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
 		
 		swl = findViewById(R.id.swipe);
 		swl.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener(){

@@ -65,7 +65,8 @@ public class MainActivity extends Activity
 	public boolean onCreateOptionsMenu(Menu menu)
 	{
 		getMenuInflater().inflate(R.menu.menu, menu);
-		return super.onCreateOptionsMenu(menu);
+		return true;
+		//return super.onCreateOptionsMenu(menu);
 	}
 	
 	public void notifyDataChanged()

@@ -8,6 +8,7 @@ import android.view.*;
 import android.content.*;
 import android.widget.AdapterView.*;
 import java.io.*;
+import androidx.core.view.ViewCompat;
 import androidx.swiperefreshlayout.widget.*;
 
 public class MainActivity extends Activity 
@@ -27,6 +28,15 @@ public class MainActivity extends Activity
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.main);
 		self = this;
+
+		ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (v, windowInsets) -> {
+			ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams)v.getLayoutParams();
+			mlp.topMargin = windowInsets.getStableInsetTop();
+			mlp.bottomMargin = windowInsets.getStableInsetBottom();
+			mlp.leftMargin = windowInsets.getStableInsetLeft();
+			mlp.rightMargin = windowInsets.getStableInsetRight();
+			return windowInsets.consumeStableInsets();
+		});
 		
 		// I use this to find icons. ignore it...
 	//	findViewById(android.R.drawable.ic_menu_

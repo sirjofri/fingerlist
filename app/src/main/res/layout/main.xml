@@ -2,7 +2,8 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
 	android:gravity="top"
-	android:orientation="vertical">
+	android:orientation="vertical"
+	android:id="@+id/root">
 
 	<TextView
 		android:id="@+id/hint"
@@ -19,7 +20,8 @@
 		<ListView
 			android:id="@+id/fingerlist"
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content" />
+			android:layout_height="wrap_content"
+			android:clipToPadding="false" />
 	</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 </LinearLayout>

@@ -8,15 +8,12 @@
 	<string name="save">Save</string>
 	<string name="delete">Delete</string>
 	<string name="cancel">Cancel</string>
-	<string name="nosave">Unable to save</string>
-	<string name="nofile">Config file not found</string>
-    <string name="text_addbutton">Add</string>
-	<string name="text_updatebutton">Update</string>
 	<string name="fingeraddressprompt">finger address</string>
 	<string name="addfingerentry">Add a new finger entry</string>
 	<string name="loadingProgress">Loading…</string>
 
 	<string name="errgeneric">Error</string>
+	<string name="errnosave">Unable to save</string>
 	<string name="errhostnotfound">Host not found</string>
 	<string name="errnoreadwrite">Unable to read/write</string>
 

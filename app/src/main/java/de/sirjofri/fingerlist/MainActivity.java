@@ -84,14 +84,6 @@ public class MainActivity extends Activity
 			}
 		});
     }
-
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu)
-	{
-		getMenuInflater().inflate(R.menu.menu, menu);
-		return true;
-		//return super.onCreateOptionsMenu(menu);
-	}
 	
 	public void notifyDataChanged()
 	{
@@ -160,20 +152,6 @@ public class MainActivity extends Activity
 		swl.setRefreshing(true);
         for (FingerEntry fingerEntry : fingerlist)
 			fingerEntry.load();
-	}
-
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item)
-	{
-		if (item.getItemId() == R.id.addbutton) {
-			manageItem(null);
-			return super.onOptionsItemSelected(item);
-		}
-		if (item.getItemId() == R.id.updatebutton) {
-			reloadItems();
-			return super.onOptionsItemSelected(item);
-		}
-		return super.onOptionsItemSelected(item);
 	}
 }
 
@@ -249,7 +227,7 @@ class ReadWriter
 		Iterator<FingerEntry> i = ll.iterator();
 		StringBuilder s = new StringBuilder();
 		while (i.hasNext()) {
-			s.append(((FingerEntry) i.next()).getAddress()).append("\n");
+			s.append((i.next()).getAddress()).append("\n");
 		}
 		return s.toString().getBytes();
 	}
@@ -263,8 +241,8 @@ class ReadWriter
 			fos.close();
 		} catch(Exception e){
 			/* we can't ignore this */
-			Toast.makeText(context, R.string.nosave, Toast.LENGTH_SHORT).show();
-			Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
+			String msg = activity.getString(R.string.errnosave) + ": " + e.getMessage();
+			Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
 		}
 	}
 	
@@ -281,8 +259,6 @@ class ReadWriter
 			sc.close();
 		} catch(FileNotFoundException e){
 			/* it is likely safe to ignore it */
-			//Toast.makeText(context, R.string.nofile, Toast.LENGTH_SHORT).show();
-			//Toast.makeText(context, e.getMessage(), Toast.LENGTH_LONG).show();
 		}
 		return ll;
 	}

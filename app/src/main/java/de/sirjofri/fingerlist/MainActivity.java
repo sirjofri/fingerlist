@@ -53,9 +53,7 @@ public class MainActivity extends Activity
 	//	findViewById(android.R.drawable.ic_menu_
 
 		ImageButton addbutton = findViewById(R.id.addbutton);
-		addbutton.setOnClickListener((view) -> {
-			manageItem(null);
-		});
+		addbutton.setOnClickListener((view) -> manageItem(null));
 		
 		adapter = new FingerAdapter(this);
 		rw = new ReadWriter(getApplicationContext(), adapter, this);
@@ -67,37 +65,20 @@ public class MainActivity extends Activity
 		fingerlistview.setAdapter(adapter);
 		fingerlistview.setEmptyView(hint);
 		
-		fingerlistview.setOnItemClickListener(new OnItemClickListener() {
-			@Override
-			public void onItemClick(AdapterView<?> parent, View view, int pos, long id)
-			{
-				manageItem(fingerlist.get(pos));
-			}
-		});
+		fingerlistview.setOnItemClickListener((parent, view, pos, id) -> manageItem(fingerlist.get(pos)));
 		
 		swl = findViewById(R.id.swipe);
-		swl.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener(){
-			@Override
-			public void onRefresh()
-			{
-				reloadItems();
-			}
-		});
+		swl.setOnRefreshListener(this::reloadItems);
     }
 	
 	public void notifyDataChanged()
 	{
-		runOnUiThread(new Runnable()
-		{
-			@Override
-			public void run()
-			{
-				adapter.notifyDataSetChanged();
-				remaining--;
-				if (remaining <= 0)
-					swl.setRefreshing(false);
-			}
-		});
+		runOnUiThread(() -> {
+            adapter.notifyDataSetChanged();
+            remaining--;
+            if (remaining <= 0)
+                swl.setRefreshing(false);
+        });
 	}
 	
 	public void manageItem(final FingerEntry toReplace)
@@ -109,35 +90,24 @@ public class MainActivity extends Activity
 			.setView(dview);
 		if (toReplace != null)
 			((EditText)dview.findViewById(R.id.entry)).setText(toReplace.getAddress());
-		builder.setPositiveButton(R.string.save, new DialogInterface.OnClickListener(){
-				public void onClick(DialogInterface d, int id)
-				{
-					EditText e = dview.findViewById(R.id.entry);
-					if (toReplace != null)
-						toReplace.setAddress(e.getText().toString());
-					else
-						fingerlist.add(new FingerEntry(e.getText().toString(), adapter, self));
-					adapter.notifyDataSetChanged();
-					rw.save(fingerlist);
-					hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
-				}
-			});
-		builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-				public void onClick(DialogInterface d, int id)
-				{
-					d.cancel();
-				}
-			});
+		builder.setPositiveButton(R.string.save, (d, id) -> {
+            EditText e = dview.findViewById(R.id.entry);
+            if (toReplace != null)
+                toReplace.setAddress(e.getText().toString());
+            else
+                fingerlist.add(new FingerEntry(e.getText().toString(), adapter, self));
+            adapter.notifyDataSetChanged();
+            rw.save(fingerlist);
+            hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
+        });
+		builder.setNegativeButton(R.string.cancel, (d, id) -> d.cancel());
 		if (toReplace != null)
-			builder.setNeutralButton(R.string.delete, new DialogInterface.OnClickListener() {
-				public void onClick(DialogInterface d, int id)
-				{
-					fingerlist.remove(toReplace);
-					adapter.notifyDataSetChanged();
-					rw.save(fingerlist);
-					hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
-				}
-			});
+			builder.setNeutralButton(R.string.delete, (d, id) -> {
+                fingerlist.remove(toReplace);
+                adapter.notifyDataSetChanged();
+                rw.save(fingerlist);
+                hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
+            });
 		AlertDialog dialog = builder.create();
 		dialog.show();
 	}
@@ -157,7 +127,7 @@ public class MainActivity extends Activity
 
 class FingerAdapter extends BaseAdapter
 {
-	Context ctxt;
+	final Context ctxt;
 	List<FingerEntry> list;
 	
 	public FingerAdapter(Context context, List<FingerEntry> list)
@@ -212,8 +182,8 @@ class ReadWriter
 {
 	private final String filename = "fingerlist";
 	private final Context context;
-	FingerAdapter adapter;
-	MainActivity activity;
+	final FingerAdapter adapter;
+	final MainActivity activity;
 	
 	public ReadWriter(Context c, FingerAdapter f, MainActivity a)
 	{
@@ -235,7 +205,7 @@ class ReadWriter
 	public void save(LinkedList<FingerEntry> list)
 	{
 		try{
-			FileOutputStream fos = context.openFileOutput(filename, context.MODE_PRIVATE);
+			FileOutputStream fos = context.openFileOutput(filename, Context.MODE_PRIVATE);
 			byte[] tosave = fString(list);
 			fos.write(tosave);
 			fos.close();

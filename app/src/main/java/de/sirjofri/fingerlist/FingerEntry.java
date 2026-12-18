@@ -1,5 +1,4 @@
 package de.sirjofri.fingerlist;
-import android.content.res.Resources;
 
 import androidx.annotation.NonNull;
 
@@ -10,8 +9,8 @@ public class FingerEntry
 {
 	private String address;
 	String content;
-	FingerAdapter adapter;
-	MainActivity activity;
+	final FingerAdapter adapter;
+	final MainActivity activity;
 	
 	public FingerEntry(String address, FingerAdapter a, MainActivity ac)
 	{
@@ -79,9 +78,11 @@ public class FingerEntry
 					out.print(req + "\r\n"); // explicit CRLF
 					out.flush();
 					content = "";
-					int character;
-					while ((character = in.read()) != -1)
-						content += (char)character;
+					StringBuilder str = new StringBuilder();
+					String line;
+					while ((line = in.readLine()) != null)
+						str.append(line);
+					content = str.toString();
 					sock.close();
 				} catch(UnknownHostException e)
 				{

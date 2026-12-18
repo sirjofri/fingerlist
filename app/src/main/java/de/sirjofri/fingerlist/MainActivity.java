@@ -31,8 +31,8 @@ public class MainActivity extends Activity
 	{
 		mlp.topMargin = Math.max(insets.top, mlp.topMargin);
 		mlp.bottomMargin = Math.max(insets.bottom, mlp.bottomMargin);
-		mlp.leftMargin += Math.max(insets.left, mlp.leftMargin);
-		mlp.rightMargin += Math.max(insets.right, mlp.rightMargin);
+		mlp.leftMargin = Math.max(insets.left, mlp.leftMargin);
+		mlp.rightMargin = Math.max(insets.right, mlp.rightMargin);
 	}
 	
 	@Override

@@ -47,15 +47,12 @@ public class MainActivity extends Activity
 			mlp.rightMargin = insets.right;
 			return WindowInsetsCompat.CONSUMED;
 		});
-		
-		// I use this to find icons. ignore it...
-	//	findViewById(android.R.drawable.ic_menu_
 
 		ImageButton addbutton = findViewById(R.id.addbutton);
 		addbutton.setOnClickListener((view) -> manageItem(null));
 		
 		adapter = new FingerAdapter(this);
-		rw = new ReadWriter(getApplicationContext(), adapter, this);
+		rw = new ReadWriter(getApplicationContext(), this);
 		fingerlist = rw.load();
 
 		hint = findViewById(R.id.hint);
@@ -128,13 +125,7 @@ class FingerAdapter extends BaseAdapter
 {
 	final Context ctxt;
 	List<FingerEntry> list;
-	
-	public FingerAdapter(Context context, List<FingerEntry> list)
-	{
-		this.ctxt = context;
-		this.list = list;
-	}
-	
+
 	public FingerAdapter(Context c)
 	{
 		ctxt = c;
@@ -181,13 +172,11 @@ class ReadWriter
 {
 	private final String filename = "fingerlist";
 	private final Context context;
-	final FingerAdapter adapter;
 	final MainActivity activity;
 	
-	public ReadWriter(Context c, FingerAdapter f, MainActivity a)
+	public ReadWriter(Context c, MainActivity a)
 	{
 		context = c;
-		adapter = f;
 		activity = a;
 	}
 	

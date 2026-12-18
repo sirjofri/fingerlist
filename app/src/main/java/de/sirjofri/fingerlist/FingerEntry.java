@@ -1,7 +1,8 @@
 package de.sirjofri.fingerlist;
+import androidx.annotation.NonNull;
+
 import java.net.*;
 import java.io.*;
-import android.app.*;
 
 public class FingerEntry
 {
@@ -29,7 +30,8 @@ public class FingerEntry
 		return address;
 	}
 
-	@Override
+	@NonNull
+    @Override
 	public String toString()
 	{
 		return address + ": " + content;
@@ -74,7 +76,7 @@ public class FingerEntry
 					BufferedReader in = new BufferedReader(new InputStreamReader(sock.getInputStream()));
 					out.print(req + "\r\n"); // explicit CRLF
 					out.flush();
-					content = new String();
+					content = "";
 					int character;
 					while ((character = in.read()) != -1)
 						content += (char)character;

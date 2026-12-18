@@ -10,7 +10,10 @@
 		android:layout_height="wrap_content" />
 	<EditText
 		android:id="@+id/entry"
+		android:hint="@string/fingeraddressprompt"
 		android:layout_width="fill_parent"
-		android:layout_height="wrap_content" />
+		android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        android:inputType="textEmailAddress" />
     
 </LinearLayout>

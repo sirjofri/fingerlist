@@ -4,10 +4,14 @@
     <string name="app_name">FingerList</string>
     <string name="addnewprompt">Click + to add new entries</string>
 	<string name="manageprompt">Enter the finger address:</string>
+	<string name="managetitle">Manage Entry</string>
 	<string name="save">Save</string>
 	<string name="delete">Delete</string>
 	<string name="cancel">Cancel</string>
 	<string name="nosave">Unable to save</string>
 	<string name="nofile">Config file not found</string>
+    <string name="text_addbutton">Add</string>
+	<string name="text_updatebutton">Update</string>
+	<string name="fingeraddressprompt">finger address</string>
 
 </resources>

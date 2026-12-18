@@ -21,11 +21,11 @@ public class MainActivity extends Activity
 	SwipeRefreshLayout swl;
 	private int remaining;
 	
-    @Override
-    protected void onCreate(Bundle savedInstanceState)
-    {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.main);
+	@Override
+	protected void onCreate(Bundle savedInstanceState)
+	{
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.main);
 		self = this;
 		
 		// I use this to find icons. ignore it...
@@ -49,7 +49,7 @@ public class MainActivity extends Activity
 			}
 		});
 		
-		hint.setVisibility(fingerlist.size() == 0 ? View.VISIBLE : View.GONE);
+		hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
 		
 		swl = findViewById(R.id.swipe);
 		swl.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener(){
@@ -64,7 +64,7 @@ public class MainActivity extends Activity
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu)
 	{
-		getMenuInflater().inflate(R.layout.menu, menu);
+		getMenuInflater().inflate(R.menu.menu, menu);
 		return super.onCreateOptionsMenu(menu);
 	}
 	
@@ -88,7 +88,7 @@ public class MainActivity extends Activity
 		LayoutInflater inflater = getLayoutInflater();
 		final View dview = inflater.inflate(R.layout.dialogmanage, null);
 		AlertDialog.Builder builder = new AlertDialog.Builder(this);
-		builder.setTitle("Manage Entry")
+		builder.setTitle(R.string.managetitle)
 			.setView(dview);
 		if (toReplace != null)
 			((EditText)dview.findViewById(R.id.entry)).setText(toReplace.getAddress());
@@ -102,7 +102,7 @@ public class MainActivity extends Activity
 						fingerlist.add(new FingerEntry(e.getText().toString(), adapter, self));
 					adapter.notifyDataSetChanged();
 					rw.save(fingerlist);
-					hint.setVisibility(fingerlist.size() == 0 ? View.VISIBLE : View.GONE);
+					hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
 				}
 			});
 		builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
@@ -112,13 +112,13 @@ public class MainActivity extends Activity
 				}
 			});
 		if (toReplace != null)
-		builder.setNeutralButton(R.string.delete, new DialogInterface.OnClickListener() {
+			builder.setNeutralButton(R.string.delete, new DialogInterface.OnClickListener() {
 				public void onClick(DialogInterface d, int id)
 				{
 					fingerlist.remove(toReplace);
 					adapter.notifyDataSetChanged();
 					rw.save(fingerlist);
-					hint.setVisibility(fingerlist.size() == 0 ? View.VISIBLE : View.GONE);
+					hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
 				}
 			});
 		AlertDialog dialog = builder.create();
@@ -133,21 +133,20 @@ public class MainActivity extends Activity
 			return;
 		}
 		swl.setRefreshing(true);
-		Iterator i = fingerlist.iterator();
-		while (i.hasNext())
-			((FingerEntry)i.next()).load();
+        for (FingerEntry fingerEntry : fingerlist)
+			fingerEntry.load();
 	}
 
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item)
 	{
-		switch(item.getItemId()) {
-		case R.id.addbutton:
+		if (item.getItemId() == R.id.addbutton) {
 			manageItem(null);
-			break;
-		case R.id.updatebutton:
+			return super.onOptionsItemSelected(item);
+		}
+		if (item.getItemId() == R.id.updatebutton) {
 			reloadItems();
-			break;
+			return super.onOptionsItemSelected(item);
 		}
 		return super.onOptionsItemSelected(item);
 	}
@@ -208,8 +207,8 @@ class FingerAdapter extends BaseAdapter
 
 class ReadWriter
 {
-	private String filename = "fingerlist";
-	private Context context;
+	private final String filename = "fingerlist";
+	private final Context context;
 	FingerAdapter adapter;
 	MainActivity activity;
 	
@@ -222,12 +221,12 @@ class ReadWriter
 	
 	public byte[] fString(LinkedList<FingerEntry> ll)
 	{
-		Iterator i = ll.iterator();
-		String s = new String();
+		Iterator<FingerEntry> i = ll.iterator();
+		StringBuilder s = new StringBuilder();
 		while (i.hasNext()) {
-			s += ((FingerEntry)i.next()).getAddress() + "\n";
+			s.append(((FingerEntry) i.next()).getAddress()).append("\n");
 		}
-		return s.getBytes();
+		return s.toString().getBytes();
 	}
 	
 	public void save(LinkedList<FingerEntry> list)

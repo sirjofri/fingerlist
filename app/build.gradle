@@ -14,6 +14,13 @@ android {
 		//          xyyzzz
 		versionCode 102001
 		versionName "1.2.1"
+
+		defaultConfig {
+			resourceConfigurations += [
+				"en",
+				"de"
+			]
+		}
 	}
 	buildTypes {
 		release {

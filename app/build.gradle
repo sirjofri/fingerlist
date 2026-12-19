@@ -12,8 +12,8 @@ android {
 		// pairs: major(2)minor(2)patch(3)
 		// same in name: major.minor.patch (no leading zeroes)
 		//          xyyzzz
-		versionCode 102000
-		versionName "1.2.0"
+		versionCode 102001
+		versionName "1.2.1"
 	}
 	buildTypes {
 		release {

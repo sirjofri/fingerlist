@@ -78,8 +78,10 @@ public class FingerEntry
 					content = "";
 					StringBuilder str = new StringBuilder();
 					String line;
-					while ((line = in.readLine()) != null)
+					while ((line = in.readLine()) != null) {
 						str.append(line);
+						str.append('\n');
+					}
 					content = str.toString();
 					sock.close();
 				} catch(UnknownHostException e)

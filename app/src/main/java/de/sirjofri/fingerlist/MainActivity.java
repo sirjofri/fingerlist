@@ -94,13 +94,16 @@ public class MainActivity extends Activity
 			((EditText)dview.findViewById(R.id.entry)).setText(toReplace.getAddress());
 		builder.setPositiveButton(R.string.save, (d, id) -> {
             EditText e = dview.findViewById(R.id.entry);
+			if (e.getText().length() == 0) {
+				Toast.makeText(getApplicationContext(), getText(R.string.errEmptyAddress), Toast.LENGTH_LONG).show();
+				return;
+			}
             if (toReplace != null)
                 toReplace.setAddress(e.getText().toString());
             else
                 fingerlist.add(new FingerEntry(e.getText().toString(), self));
             adapter.notifyDataSetChanged();
             rw.save(fingerlist);
-            hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
         });
 		builder.setNegativeButton(R.string.cancel, (d, id) -> d.cancel());
 		if (toReplace != null)
@@ -108,7 +111,6 @@ public class MainActivity extends Activity
                 fingerlist.remove(toReplace);
                 adapter.notifyDataSetChanged();
                 rw.save(fingerlist);
-                hint.setVisibility(fingerlist.isEmpty() ? View.VISIBLE : View.GONE);
             });
 		AlertDialog dialog = builder.create();
 		dialog.show();

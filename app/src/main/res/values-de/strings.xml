@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="addNewPrompt">Neuen Eintrag mit + hinzufügen</string>
+    <string name="managePrompt">Gib die Finger-Adresse ein:</string>
+    <string name="manageTitle">Eintrag verwalten</string>
+    <string name="save">Speichern</string>
+    <string name="delete">Löschen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="fingerAddressPrompt">Finger-Adresse</string>
+    <string name="addFingerEntry">Füge einen neuen Finger-Eintrag hinzu</string>
+    <string name="loadingProgress">Lädt…</string>
+    <string name="errGeneric">Fehler</string>
+    <string name="errNoSave">Speichern fehlgeschlagen</string>
+    <string name="errHostNotFound">Host nicht gefunden</string>
+    <string name="errNoReadWrite">Lesen/Schreiben fehlgeschlagen</string>
+    <string name="errEmptyAddress">Keine Adresse eingegeben!</string>
+</resources>

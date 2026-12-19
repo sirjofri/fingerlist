@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">FingerList</string>
+    <string name="app_name" translatable="false">FingerList</string>
     <string name="addNewPrompt">Click + to add new entries</string>
 	<string name="managePrompt">Enter the finger address:</string>
 	<string name="manageTitle">Manage Entry</string>
@@ -16,5 +16,6 @@
 	<string name="errNoSave">Unable to save</string>
 	<string name="errHostNotFound">Host not found</string>
 	<string name="errNoReadWrite">Unable to read/write</string>
+	<string name="errEmptyAddress">No address entered!</string>
 
 </resources>
